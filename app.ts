@@ -8,10 +8,15 @@ import checkJwt from './security/jwt/checkJwt';
 import getUserDetails from './apis/userdetails/userdetails';
 import login from './apis/login/login';
 
+import callback from './security/jwt/handler/callback/callbackhandler';
+
 var fs = require('fs'),
-    http = require('http'),
-    https = require('https')
-const bodyParser = require('body-parser');
+  https = require('https')
+
+const dotenv = require('dotenv');
+
+dotenv.config({ path: ".env.local" });
+dotenv.config({ path: ".env.development" });
 
 const app = express();
 const port = 8084;
@@ -32,5 +37,7 @@ app.use(appcors);
 app.get('/login', login);
 
 app.get('/userdetails', checkJwt, getUserDetails);
+
+app.get('/callback', callback);
 
 app.use(errorHandler);

@@ -1,41 +1,21 @@
 import express, { Request, Response, NextFunction } from 'express';
 
-interface LocationWithTimezone {
-    location: string;
-    timezoneName: string;
-    timezoneAbbr: string;
-    utcOffset: number;
+interface UserDetails {
+    firstName: string;
+    lastName: string;
+    title: string;
+    email: string;
   };
   
 const getUserDetails = (request: Request, response: Response, next: NextFunction) => {
-    let locations: LocationWithTimezone[] = [
-      {
-        location: 'Germany',
-        timezoneName: 'Central European Time',
-        timezoneAbbr: 'CET',
-        utcOffset: 1
-      },
-      {
-        location: 'China',
-        timezoneName: 'China Standard Time',
-        timezoneAbbr: 'CST',
-        utcOffset: 8
-      },
-      {
-        location: 'Argentina',
-        timezoneName: 'Argentina Time',
-        timezoneAbbr: 'ART',
-        utcOffset: -3
-      },
-      {
-        location: 'Japan',
-        timezoneName: 'Japan Standard Time',
-        timezoneAbbr: 'JST',
-        utcOffset: 9
-      }
-    ];
+    let userDetails = {      
+        firstName: "Robert",
+        lastName: "Forster",
+        title: "Mr",
+        email: "robert.forster@somwhere.com"
+      } as UserDetails;
   
-    response.status(200).json(locations);
+    response.status(200).json(userDetails);
   };
   
 

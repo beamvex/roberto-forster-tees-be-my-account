@@ -1,11 +1,11 @@
 import express, { Request, Response, NextFunction } from 'express';
 import getOAuthToken from '../../../oidc/gettoken';
 
-const callback = (request: Request, response: Response, next: NextFunction) => {
+const callback = async (request: Request, response: Response, next: NextFunction) => {
 
-    getOAuthToken(request.query.code as string);
+    let result = await getOAuthToken(request.query.code as string);
 
-    response.status(200).json({ yeah: "done" });
+    response.status(302).redirect(`https://localhost:3000/access=${result.access_token}`);
 };
 
 

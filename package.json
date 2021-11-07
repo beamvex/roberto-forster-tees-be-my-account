@@ -1,7 +1,6 @@
 {
   "name": "myaccount",
   "version": "1.0.0",
-  "description": "",
   "main": "index.js",
   "dependencies": {
     "axios": "^0.24.0",
@@ -10,7 +9,9 @@
     "dotenv": "^10.0.0",
     "express": "^4.17.1",
     "express-jwt": "^6.1.0",
-    "jwks-rsa": "^2.0.5"
+    "jwks-rsa": "^2.0.5",
+    "jose": "^4.1.4",
+    "express-async-handler": "^1.2.0"
   },
   "devDependencies": {
     "@types/express": "^4.17.13",
@@ -25,5 +26,14 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@gitlab.com/beamvex/roberto-forster-tees-be-my-account.git"
+  },
+  "bugs": {
+    "url": "https://gitlab.com/beamvex/roberto-forster-tees-be-my-account/issues"
+  },
+  "homepage": "https://gitlab.com/beamvex/roberto-forster-tees-be-my-account#readme",
+  "description": ""
 }

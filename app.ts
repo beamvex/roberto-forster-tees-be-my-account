@@ -1,5 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
 
+import expressAsyncHandler from 'express-async-handler';
+
 import errorHandler from './common/error/handler';
 import appcors from './common/cors/appcors';
 
@@ -7,10 +9,13 @@ import checkJwt from './security/jwt/checkJwt';
 
 import getUserDetails from './apis/userdetails/userdetails';
 import login from './apis/login/login';
+import guest from './apis/guest/guest';
 
 import callback from './security/jwt/handler/callback/callbackhandler';
 
-var fs = require('fs'),
+import options from './security/ssl/keys';
+
+var
   https = require('https')
 
 const dotenv = require('dotenv');
@@ -21,11 +26,6 @@ dotenv.config({ path: ".env.development" });
 const app = express();
 const port = 8084;
 
-var options = {
-  key: fs.readFileSync('./ssl/key.pem'),
-  cert: fs.readFileSync('./ssl/cert.pem'),
-};
-
 var server = https.createServer(options, app);
 
 server.listen(port, () => {
@@ -34,10 +34,11 @@ server.listen(port, () => {
 
 app.use(appcors);
 
-app.get('/login', login);
+app.get('/login', expressAsyncHandler(login));
+app.get('/guest', expressAsyncHandler(guest));
 
 app.get('/userdetails', checkJwt, getUserDetails);
 
-app.get('/callback', callback);
+app.get('/callback', expressAsyncHandler(callback));
 
 app.use(errorHandler);
